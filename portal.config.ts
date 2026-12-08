@@ -3,30 +3,29 @@
  * What each field means: src/config.ts. Generate one with `npm run setup`;
  * check it against the live API with `npm run check`.
  *
- * This default is a worked example: the Province of Bohol. Its three DPWH
- * district engineering offices bring in every DPWH line listed under them;
- * the place name brings in lines from all four programs whose title names
- * Bohol (Central Office projects, farm-to-market roads, health facilities,
- * irrigation). More examples in examples/.
+ * Quezon City: a highly urbanised city with its own legislative districts.
+ * Its two DPWH offices serve its six districts (the 1st serves four, the 2nd
+ * two: Tier B), so their figures are shown whole, never split. Based on
+ * `examples/city.config.ts` in the upstream template.
  */
 import { defineConfig } from './src/config';
 
 export default defineConfig({
-  id: 'bohol-province',
-  kind: 'province',
-  name: 'Province of Bohol',
-  shortName: 'Bohol',
-  operator: { name: 'BetterGov.ph', url: 'https://bettergov.ph' },
-  // Where this example is deployed. Change it (or remove it) in your fork.
-  siteUrl: 'https://transparency-portal.bettergov.workers.dev',
+  id: 'quezon-city',
+  kind: 'city',
+  name: 'Quezon City',
+  operator: { name: 'torralbaronnel-source', url: 'https://github.com/torralbaronnel-source' },
+  // No siteUrl yet: set it to the live URL (Lovable publish) for link previews.
   scope: {
     offices: [
-      'Bohol 1st District Engineering Office',
-      'Bohol 2nd District Engineering Office',
-      'Bohol 3rd District Engineering Office',
+      'Quezon City 1st District Engineering Office',
+      'Quezon City 2nd District Engineering Office',
     ],
-    places: [{ label: 'Bohol', region: 'VII' }],
-    districts: ['leg:bohol:1st', 'leg:bohol:2nd', 'leg:bohol:3rd'],
+    places: [{ label: 'Quezon City', region: 'NCR' }],
+    districts: [
+      'leg:quezon-city:1st', 'leg:quezon-city:2nd', 'leg:quezon-city:3rd',
+      'leg:quezon-city:4th', 'leg:quezon-city:5th', 'leg:quezon-city:6th',
+    ],
     exclude: [],
   },
   reporting: { enabled: false },
